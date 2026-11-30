@@ -35,6 +35,7 @@ T = {
    ('📱', 'Control desde el móvil', 'Mira el estado y la imagen apilada desde el navegador del móvil y para, salta o aparca. Solo en tu wifi, con emparejamiento por QR.'),
    ('🌙', 'Luna con cráteres', '74 cráteres, mares y montes rotulados con la libración del día, y los que lucen esta noche junto al terminador.'),
    ('🛰', 'Satélites y eventos', 'Pasos de la Estación Espacial, aviso si un satélite va a cruzar tu objeto, y lluvias de estrellas, conjunciones y cometas de las próximas semanas.'),
+   ('◐', 'Tránsitos por el Sol y la Luna', 'Cuándo pasa la ISS, Tiangong, Hubble u otro satélite por delante del Sol o de la Luna desde tu lugar, con la hora a la décima de segundo, hacia dónde ir si pasa cerca y si se podrá captar con el Seestar.'),
    ('🗒', 'Hoja de la noche', 'Una imagen con todo lo de esta noche para guardar, compartir o imprimir.'),
    ('☑', 'Listas y proyectos', 'Listas Messier y Caldwell, maratón Messier y proyectos de varias noches.'),
    ('⛅', 'Tiempo y avisos', 'Nubes por horas, radar de lluvia, avisos oficiales, guardia de tormenta y riesgo de rocío.'),
@@ -46,7 +47,7 @@ T = {
   'g_title': 'Capturas', 'g_sub': 'Imágenes reales de la aplicación en el Mac.',
   'shots': [('start', 'Empieza aquí: modo principiante'), ('tonight', 'Qué mirar: sugerencias para esta noche'),
             ('moonlabels.jpg', 'Luna rotulada con los cráteres junto al terminador'), ('phone.jpg', 'Control desde el móvil, en modo normal y nocturno'),
-            ('events', 'Eventos del cielo de las próximas seis semanas'), ('satellites', 'Pasos de la Estación Espacial y satélites'),
+            ('events', 'Eventos del cielo de las próximas seis semanas'), ('satellites', 'Pasos de la Estación Espacial y satélites'), ('transits', 'Tránsitos por delante del Sol y de la Luna, con su valoración'),
             ('nightSheet', 'Hoja de la noche para guardar o imprimir'),
             ('weather', 'Tiempo, avisos y radar de lluvia'), ('lists', 'Listas Messier y Caldwell'),
             ('help', 'Manual integrado con buscador'),
@@ -93,6 +94,7 @@ T = {
    ('📱', 'Phone control', 'See the status and the stacked image in your phone’s browser and stop, skip or park. Only on your Wi‑Fi, paired with a QR code.'),
    ('🌙', 'Moon with craters', '74 craters, maria and mountains labelled with the day’s libration, plus those looking best tonight along the terminator.'),
    ('🛰', 'Satellites and events', 'Space Station passes, a warning if a satellite will cross your target, and meteor showers, conjunctions and comets for the coming weeks.'),
+   ('◐', 'Sun and Moon transits', 'When the ISS, Tiangong, Hubble or another satellite crosses the Sun or the Moon from your site, timed to a tenth of a second, where to go if it passes nearby and whether the Seestar can capture it.'),
    ('🗒', 'Night sheet', 'One image with everything about tonight to save, share or print.'),
    ('☑', 'Lists and projects', 'Messier and Caldwell lists, Messier marathon and multi‑night projects.'),
    ('⛅', 'Weather and warnings', 'Hourly clouds, rain radar, official warnings, storm guard and dew risk.'),
@@ -104,7 +106,7 @@ T = {
   'g_title': 'Screenshots', 'g_sub': 'Real screenshots of the app on a Mac.',
   'shots': [('start', 'Start here: beginner mode'), ('tonight', 'What to observe: tonight’s suggestions'),
             ('moonlabels.jpg', 'The Moon labelled with craters along the terminator'), ('phone.jpg', 'Phone control, in normal and night mode'),
-            ('events', 'Sky events for the next six weeks'), ('satellites', 'Space Station and satellite passes'),
+            ('events', 'Sky events for the next six weeks'), ('satellites', 'Space Station and satellite passes'), ('transits', 'Transits across the Sun and the Moon, with their rating'),
             ('nightSheet', 'Night sheet to save or print'),
             ('weather', 'Weather, warnings and rain radar'), ('lists', 'Messier and Caldwell lists'),
             ('help', 'Built‑in searchable manual'),
@@ -138,7 +140,7 @@ def page(t):
     lang = t['lang']
     feats = '\n'.join(f'<div class="card"><div class="icon">{i}</div><h3>{h}</h3><p>{d}</p></div>' for i, h, d in t['features'])
     def src(k): return f'{p}img/{k}' if '.' in k else f'{p}img/{k}-{lang}.jpg'
-    def dims(k): return {'moonlabels.jpg': (960, 1040), 'phone.jpg': (1196, 1220), 'start': (1400, 712)}.get(k, (1400, 1195))
+    def dims(k): return {'moonlabels.jpg': (960, 1040), 'phone.jpg': (1196, 1220), 'start': (1400, 712), 'transits': (1400, 997)}.get(k, (1400, 1195))
     shots = '\n'.join(f'<figure><img loading="lazy" src="{src(k)}" alt="{html.escape(c)}" width="{dims(k)[0]}" height="{dims(k)[1]}"><figcaption>{c}</figcaption></figure>' for k, c in t['shots'])
     li = lambda xs: '\n'.join(f'<li>{x}</li>' for x in xs)
     n = t['nav']

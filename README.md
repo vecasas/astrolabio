@@ -31,6 +31,7 @@ Tema oscuro en azules pensado para la noche y **modo nocturno** (⌃⌘N o el bo
 - **La noche planificada** (nuevo en 1.6): línea de tiempo del plan con barras arrastrables, avisos y «Simular la noche»; proyectos de varias noches con objetivo de horas; y copia de seguridad de ajustes, horizontes, plan, proyectos e historial (nunca la clave PEM).
 - **Luna, satélites y eventos** (nuevo en 1.8): 74 cráteres, mares y montes de la Luna con la libración del día y los mejores junto al terminador, rotulados sobre la Luna (imagen para guardar o copiar); pasos de la Estación Espacial y de los satélites brillantes en las próximas cinco noches, con un modelo orbital SGP4 propio y aviso si alguno va a cruzar el objeto que se está apilando; eventos del cielo de las próximas seis semanas (lluvias de estrellas, conjunciones, oposiciones, elongaciones, fases y cometas) con etiquetas pensadas para el Seestar; y la «Hoja de la noche», una imagen con todo lo de la noche para guardar, copiar o imprimir.
 - **Móvil y principiantes** (nuevo en 1.9): control desde el navegador del móvil en tu wifi (estado, imagen apilada, parar, saltar y aparcar), con emparejamiento por QR y código, apagado de serie; modo principiante con «Empieza aquí», tutorial guiado de 15 pasos y un manual integrado con buscador (botón «?» en cada pantalla). El mapa del radar pasa a OpenStreetMap.
+- **Tránsitos** (nuevo): la ISS, Tiangong, Hubble u otros satélites por delante del Sol o de la Luna en los próximos 14 días, con la hora a la décima de segundo para tu lugar (Sol y Luna con precisión de segundos de arco), la distancia y dirección a la línea central si no pasa por tu sitio, la anchura de la franja y una valoración «Buena / Posible / Difícil» para captarlo con el Seestar (altura, posición en el disco, fase de la Luna, tamaño en píxeles, duración y nubes). Comprobado con las efemérides JPL DE421.
 - **Mosaicos**: hasta 3×3 paneles con vista previa.
 
 **Archivo**
@@ -111,7 +112,7 @@ Los nombres de los métodos del protocolo vienen de lo que ha documentado la com
 
 ## English
 
-Astrolabio is a native macOS app (SwiftUI, macOS 14+, no external dependencies) to control a ZWO Seestar S50 smart telescope over the local network: discovery, authentication (PEM key required by recent firmware), GoTo, stacking, a night planner with "what to see" and "pick for me", an interactive star chart, Moon and planets, an automatic session runner, mosaics and phone control. The interface is available in Spanish, English, French, German, Chinese and Russian, with a red night mode.
+Astrolabio is a native macOS app (SwiftUI, macOS 14+, no external dependencies) to control a ZWO Seestar S50 smart telescope over the local network: discovery, authentication (PEM key required by recent firmware), GoTo, stacking, a night planner with "what to see" and "pick for me", an interactive star chart, Moon and planets, an automatic session runner, mosaics, phone control, and ISS/satellite transits across the Sun and Moon. The interface is available in Spanish, English, French, German, Chinese and Russian, with a red night mode.
 
 Install from the `.dmg` in Releases (right-click → Open the first time), or build with `swift build` / `./scripts/make_app.sh` / `./scripts/make_dmg.sh`. Tests: `./scripts/test.sh`.
 

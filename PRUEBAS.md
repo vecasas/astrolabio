@@ -1,6 +1,6 @@
 # Pruebas automáticas de Astrolabio
 
-**Versión:** 2.0.0 · **Mac:** 97 pruebas en 21 grupos (1 solo para revisar a mano la página del móvil) · **Windows:** 77 pruebas · todas se ejecutan en cada cambio (GitHub Actions)
+**Versión:** 2.0.0 · **Mac:** 103 pruebas en 22 grupos (1 solo para revisar a mano la página del móvil) · **Windows:** 81 pruebas · todas se ejecutan en cada cambio (GitHub Actions)
 
 Cómo ejecutarlas:
 - Mac: `./scripts/test.sh` (o `swift test`)
@@ -53,6 +53,7 @@ Las pruebas usan ajustes, plan e historial temporales: **nunca tocan los datos r
 | Trazas de satélite | Detecta una traza real (y nada en un campo solo de estrellas), la quita; una traza desmarcada no se toca | ✅ | ✅ |
 | Nombres de objetos | Proyección TAN, cabecera FITS con matriz CD, estimación con norte arriba, rosa N/E, centro desde el nombre del archivo | ✅ | ✅ |
 | Satélites (SGP4) | Lectura de TLE con suma de control; vectores de referencia de Vallado (error < 1 km); los 29 pasos de la ISS sobre Madrid en 5 días frente a Skyfield (salida y puesta a menos de 1 min, altura máxima a menos de 1,5°); cruce de un satélite por el campo; descarga solo HTTPS de celestrak.org con límite de tamaño | ✅ | ✅ |
+| Tránsitos | Sol y Luna contra los ejemplos de Meeus; tránsito de la ISS por el Sol y de Tiangong por la Luna con la hora (< 50 ms) y la distancia (< 10″) de Skyfield + JPL DE421; desde la línea central calculada el satélite cruza el centro del disco; valoración por el peor factor | ✅ | ✅ |
 | Luna | Libración y punto subsolar frente al ejemplo 53.a de Meeus; terminador en cuarto creciente; posición de los accidentes en el disco; imagen rotulada | ✅ | ✅ (sin imagen) |
 | Eventos del cielo | Lluvias de estrellas, fases y conjunciones en seis semanas, orden por fecha, cálculo del mínimo | ✅ | ✅ |
 | Hoja de la noche | Datos de la noche y PNG generado | ✅ | — |

@@ -222,9 +222,12 @@ enum Transits {
         let rate = len(rel) / 0.1
         guard rate > 0 else { return nil }
         // Desplazamiento del satélite respecto al centro del disco, en el plano del cielo.
-        var off = sHat - dot(sHat, bHat) * bHat
-        if len(off) < 1e-12 { off = SIMD3(rel.y * bHat.z - rel.z * bHat.y, rel.z * bHat.x - rel.x * bHat.z, rel.x * bHat.y - rel.y * bHat.x) }
-        let n = off / len(off)
+        // En el mínimo, el desplazamiento es perpendicular al movimiento aparente: se usa esa dirección
+        // (bien definida aunque pase justo por el centro), con el signo del lado por el que pasa.
+        let off = sHat - dot(sHat, bHat) * bHat
+        let cross = SIMD3(bHat.y * rel.z - bHat.z * rel.y, bHat.z * rel.x - bHat.x * rel.z, bHat.x * rel.y - bHat.y * rel.x)
+        let c = cross / len(cross)
+        let n = dot(off, c) >= 0 ? c : -c
         // Moverse Δ en horizontal desplaza el satélite −Δ⊥/distancia en el cielo: la línea central queda
         // en la dirección de la componente horizontal de n, a sep·distancia/|n_h|.
         let ne = dot(n, geo.east), nn = dot(n, geo.north)

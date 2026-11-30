@@ -28,6 +28,11 @@ public sealed class AppSettings : Observable
     public string SiteName { get; set; } = Strings.T("Mi observatorio");
     public double Latitude { get; set; } = 40.4818;
     public double Longitude { get; set; } = -3.3643;
+    /// <summary>Altitud del lugar (m), para los tránsitos.</summary>
+    public double Elevation { get; set; } = 600;
+    /// <summary>Tránsitos: distancia máxima a la línea central (km) y satélites añadidos (NORAD).</summary>
+    public double TransitNearKm { get; set; } = 15;
+    public List<int> TransitExtraNorad { get; set; } = [];
     public string TelescopeHost { get; set; } = "192.168.0.37";
     public bool AutoConnect { get; set; }
     public string PemPath { get; set; } = "";

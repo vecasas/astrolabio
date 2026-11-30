@@ -112,6 +112,7 @@ public sealed class SettingsView : UserControl
                 Ui.Row(Ui.T("Nombre"), Tb(s.SiteName, v => s.SiteName = v)),
                 Ui.Row(Ui.T("Latitud (°, norte positivo)"), Num(s.Latitude, -90, 90, 0.0001, v => s.Latitude = v)),
                 Ui.Row(Ui.T("Longitud (°, este positivo)"), Num(s.Longitude, -180, 180, 0.0001, v => s.Longitude = v)),
+                Ui.Row(Ui.T("Altitud (m sobre el nivel del mar)"), Num(s.Elevation, -500, 9000, 1, v => s.Elevation = v)),
                 Ui.Row(Ui.T("Altura mínima: %@°", (int)s.MinAltitude), Num(s.MinAltitude, 10, 60, 5, v => s.MinAltitude = v)),
                 Ui.Row(Ui.T("Nubes máximas: %@ %%", (int)s.MaxCloudCover), Num(s.MaxCloudCover, 10, 100, 10, v => s.MaxCloudCover = v))),
             Ui.Card(Ui.T("Telescopio"),

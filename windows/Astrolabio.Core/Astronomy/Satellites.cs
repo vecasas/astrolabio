@@ -364,6 +364,27 @@ public sealed class SatelliteStore : Observable
         catch { }
     }
 
+    /// <summary>Satélites añadidos para los tránsitos (los da la app al arrancar).</summary>
+    public static Func<IEnumerable<int>> ExtraNorad { get; set; } = () => [];
+
+    /// <summary>Descarga un satélite por su número NORAD y lo guarda con los demás.</summary>
+    public async Task<Tle?> Fetch(int norad)
+    {
+        if (Tles.FirstOrDefault(t => Transits.Norad(t) == norad) is { } known) return known;
+        if (norad is < 1 or > 999_999) return null;
+        try
+        {
+            using var resp = await WeatherService.Http.GetAsync($"https://celestrak.org/NORAD/elements/gp.php?CATNR={norad}&FORMAT=tle");
+            if (!resp.IsSuccessStatusCode || resp.Content.Headers.ContentLength is > MaxBytes) return null;
+            var bytes = await resp.Content.ReadAsByteArrayAsync();
+            if (Accept(bytes, resp.RequestMessage?.RequestUri)?.FirstOrDefault(t => Transits.Norad(t) == norad) is not { } tle) return null;
+            Tles = Merge(Tles.Append(tle));
+            try { File.WriteAllText(_cache, string.Concat(Tles.Select(t => $"{t.Name}\n{t.Line1}\n{t.Line2}\n"))); } catch { }
+            return tle;
+        }
+        catch { return null; }
+    }
+
     public static List<Tle> Merge(IEnumerable<Tle> list)
     {
         var seen = new HashSet<string>();
@@ -383,7 +404,9 @@ public sealed class SatelliteStore : Observable
     {
         if (!force && Updated is DateTime u && (DateTime.Now - u).TotalHours < 24 && Tles.Count > 0) return;
         var all = new List<Tle>();
-        foreach (var src in Sources)
+        // Además de los grupos, los satélites añadidos a mano para los tránsitos.
+        var extra = ExtraNorad().Where(n => n is >= 1 and <= 999_999).Select(n => $"https://celestrak.org/NORAD/elements/gp.php?CATNR={n}&FORMAT=tle");
+        foreach (var src in Sources.Concat(extra))
         {
             try
             {

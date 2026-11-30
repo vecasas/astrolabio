@@ -35,6 +35,7 @@ public sealed class AppState
         Guard = new NightGuard(Client, Settings, () => Weather);
         Live.StarMetricsMeasured += Guard.Handle;
         Runner.Guard = Guard;
+        SatelliteStore.ExtraNorad = () => Settings.TransitExtraNorad.ToList();
         History.ContextProvider = () =>
         {
             var s = Settings;

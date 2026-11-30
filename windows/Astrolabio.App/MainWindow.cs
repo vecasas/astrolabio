@@ -12,13 +12,13 @@ using Astrolabio.Core.Astronomy;
 
 namespace Astrolabio.App;
 
-public enum Section { Start, Tonight, Pick, SkyChart, Events, Satellites, NightSheet, Telescope, Moon, Planets, Planner, Session, Mosaic, Lists, Weather, Log, Phone, Help, Settings }
+public enum Section { Start, Tonight, Pick, SkyChart, Events, Satellites, Transits, NightSheet, Telescope, Moon, Planets, Planner, Session, Mosaic, Lists, Weather, Log, Phone, Help, Settings }
 
 public sealed class MainWindow : Window
 {
     private static readonly (string Group, (Section S, string Key, string Icon)[] Items)[] Groups =
     [
-        ("Esta noche", [(Section.Start, "Empieza aquí", "🏁"), (Section.Tonight, "Qué mirar", "🔭"), (Section.Pick, "Elige por mí", "✨"), (Section.SkyChart, "Carta estelar", "🗺"), (Section.Events, "Eventos del cielo", "📅"), (Section.Satellites, "Satélites", "🛰"), (Section.NightSheet, "Hoja de la noche", "🗒")]),
+        ("Esta noche", [(Section.Start, "Empieza aquí", "🏁"), (Section.Tonight, "Qué mirar", "🔭"), (Section.Pick, "Elige por mí", "✨"), (Section.SkyChart, "Carta estelar", "🗺"), (Section.Events, "Eventos del cielo", "📅"), (Section.Satellites, "Satélites", "🛰"), (Section.Transits, "Tránsitos", "◐"), (Section.NightSheet, "Hoja de la noche", "🗒")]),
         ("Observar", [(Section.Telescope, "Telescopio", "🎯")]),
         ("Sistema solar", [(Section.Moon, "Luna", "🌙"), (Section.Planets, "Planetas", "🪐")]),
         ("Planificar", [(Section.Planner, "Planificar la noche", "📋"), (Section.Session, "Sesión automática", "🌌"), (Section.Mosaic, "Mosaicos", "▦"), (Section.Lists, "Listas", "☑")]),
@@ -159,6 +159,7 @@ public sealed class MainWindow : Window
             Section.SkyChart => new SkyChartView(),
             Section.Events => new SkyEventsView(),
             Section.Satellites => new SatellitesView(),
+            Section.Transits => new TransitsView(),
             Section.NightSheet => new NightSheetView(),
             Section.Telescope => new TelescopeView(),
             Section.Moon => new MoonView(),

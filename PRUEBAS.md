@@ -1,6 +1,6 @@
 # Pruebas automáticas de Astrolabio
 
-**Versión:** 2.0.0 · **Mac:** 103 pruebas en 22 grupos (1 solo para revisar a mano la página del móvil) · **Windows:** 81 pruebas · todas se ejecutan en cada cambio (GitHub Actions)
+**Versión:** 2.1.0 · **Mac:** 103 pruebas en 22 grupos (1 solo para revisar a mano la página del móvil) · **Windows:** 81 pruebas · todas se ejecutan en cada cambio (GitHub Actions)
 
 Cómo ejecutarlas:
 - Mac: `./scripts/test.sh` (o `swift test`)

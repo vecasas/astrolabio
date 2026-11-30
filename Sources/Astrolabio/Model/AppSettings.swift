@@ -8,6 +8,11 @@ final class AppSettings: ObservableObject {
     @Published var siteName: String { didSet { d.set(siteName, forKey: "siteName") } }
     @Published var latitude: Double { didSet { d.set(latitude, forKey: "latitude") } }
     @Published var longitude: Double { didSet { d.set(longitude, forKey: "longitude") } }
+    /// Altitud del lugar sobre el nivel del mar (m), para los tránsitos.
+    @Published var elevation: Double { didSet { d.set(elevation, forKey: "elevation") } }
+    /// Tránsitos: distancia máxima a la línea central (km) y satélites añadidos (números NORAD).
+    @Published var transitNearKm: Double { didSet { d.set(transitNearKm, forKey: "transitNearKm") } }
+    @Published var transitExtraNorad: [Int] { didSet { d.set(transitExtraNorad, forKey: "transitExtraNorad") } }
     @Published var telescopeHost: String { didSet { d.set(telescopeHost, forKey: "telescopeHost") } }
     @Published var autoConnect: Bool { didSet { d.set(autoConnect, forKey: "autoConnect") } }
     @Published var pemPath: String { didSet { d.set(pemPath, forKey: "pemPath") } }
@@ -86,6 +91,9 @@ final class AppSettings: ObservableObject {
         siteName = d.string(forKey: "siteName") ?? tr("Mi observatorio")
         latitude = dbl("latitude", 40.4818)
         longitude = dbl("longitude", -3.3643)
+        elevation = dbl("elevation", 600)
+        transitNearKm = dbl("transitNearKm", 15)
+        transitExtraNorad = (d.array(forKey: "transitExtraNorad") as? [Int]) ?? []
         telescopeHost = d.string(forKey: "telescopeHost") ?? "192.168.0.37"
         autoConnect = d.object(forKey: "autoConnect") == nil ? false : d.bool(forKey: "autoConnect")
         pemPath = d.string(forKey: "pemPath") ?? ""

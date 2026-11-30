@@ -195,6 +195,7 @@ struct SettingsView: View {
                 TextField(tr("Nombre"), text: $settings.siteName)
                 TextField(tr("Latitud (°, norte positivo)"), value: $settings.latitude, format: .number.precision(.fractionLength(4)))
                 TextField(tr("Longitud (°, este positivo)"), value: $settings.longitude, format: .number.precision(.fractionLength(4)))
+                TextField(tr("Altitud (m sobre el nivel del mar)"), value: $settings.elevation, format: .number.precision(.fractionLength(0)))
                 Stepper(tr("Altura mínima: %@°", "\(Int(settings.minAltitude))"), value: $settings.minAltitude, in: 10...60, step: 5)
                 Stepper(tr("Nubes máximas: %@ %%", "\(Int(settings.maxCloudCover))"), value: $settings.maxCloudCover, in: 10...100, step: 10)
             }

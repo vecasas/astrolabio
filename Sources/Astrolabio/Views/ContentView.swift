@@ -7,6 +7,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
     case skyChart = "Carta estelar"
     case events = "Eventos del cielo"
     case satellites = "Satélites"
+    case transits = "Tránsitos"
     case nightSheet = "Hoja de la noche"
     case telescope = "Telescopio"
     case planner = "Planificar la noche"
@@ -32,6 +33,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
         case .skyChart: return "map"
         case .events: return "calendar.badge.clock"
         case .satellites: return "airplane"
+        case .transits: return "circle.and.line.horizontal"
         case .nightSheet: return "doc.text.image"
         case .telescope: return "scope"
         case .planner: return "list.star"
@@ -47,7 +49,7 @@ enum AppSection: String, CaseIterable, Identifiable, Hashable {
 
     /// Grupos de la barra lateral.
     static let groups: [(title: String, items: [AppSection])] = [
-        (tr("Esta noche"), [.start, .tonight, .pick, .skyChart, .events, .satellites, .nightSheet]),
+        (tr("Esta noche"), [.start, .tonight, .pick, .skyChart, .events, .satellites, .transits, .nightSheet]),
         ("Observar", [.telescope]),
         (tr("Sistema solar"), [.moon, .planets]),
         ("Planificar", [.planner, .session, .mosaic, .lists]),
@@ -100,6 +102,7 @@ struct ContentView: View {
                     case .skyChart: SkyChartView()
                     case .events: SkyEventsView()
                     case .satellites: SatellitesView()
+                    case .transits: TransitsView()
                     case .nightSheet: NightSheetView()
                     case .telescope: TelescopeView()
                     case .planner: PlannerView()

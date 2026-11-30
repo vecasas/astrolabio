@@ -58,7 +58,10 @@ final class SatelliteStore: ObservableObject {
         if !force, let u = updated, Date().timeIntervalSince(u) < 86400, !tles.isEmpty { return }
         var all: [TLE] = []
         var text = ""
-        for src in Self.sources {
+        // Además de los grupos, los satélites añadidos a mano para los tránsitos.
+        let extra = (UserDefaults.standard.array(forKey: "transitExtraNorad") as? [Int] ?? []).filter { (1...999_999).contains($0) }
+        let sources = Self.sources + extra.compactMap { URL(string: "https://celestrak.org/NORAD/elements/gp.php?CATNR=\($0)&FORMAT=tle") }
+        for src in sources {
             var req = URLRequest(url: src)
             req.timeoutInterval = 30
             req.setValue("Astrolabio/\(AppInfo.version)", forHTTPHeaderField: "User-Agent")
@@ -76,6 +79,24 @@ final class SatelliteStore: ObservableObject {
         tles = Self.merge(all)
         updated = Date()
         error = nil
+    }
+
+    /// Descarga un satélite por su número NORAD (para los tránsitos) y lo guarda con los demás.
+    @discardableResult
+    func fetch(norad: Int) async -> TLE? {
+        if let t = tles.first(where: { Transits.norad($0) == norad }) { return t }
+        guard (1...999_999).contains(norad),
+              let url = URL(string: "https://celestrak.org/NORAD/elements/gp.php?CATNR=\(norad)&FORMAT=tle") else { return nil }
+        var req = URLRequest(url: url)
+        req.timeoutInterval = 30
+        req.setValue("Astrolabio/\(AppInfo.version)", forHTTPHeaderField: "User-Agent")
+        guard let (data, resp) = try? await URLSession.shared.data(for: req),
+              (resp as? HTTPURLResponse)?.statusCode == 200,
+              let list = Self.accept(data, from: resp.url), let tle = list.first(where: { Transits.norad($0) == norad }) else { return nil }
+        tles = Self.merge(tles + [tle])
+        let text = tles.map { "\($0.name)\n\($0.line1)\n\($0.line2)\n" }.joined()
+        try? text.data(using: .utf8)?.write(to: cacheURL, options: .atomic)
+        return tle
     }
 
     /// Satélites que cruzan cerca de un objetivo (J2000) entre dos instantes.

@@ -102,7 +102,7 @@ struct BackupFile: Codable {
 
     /// Claves de ajustes de Astrolabio que se guardan.
     static let settingKeys = [
-        "siteName", "latitude", "longitude", "telescopeHost", "autoConnect", "minAltitude", "maxCloudCover", "exposureMs",
+        "siteName", "latitude", "longitude", "elevation", "transitNearKm", "transitExtraNorad", "telescopeHost", "autoConnect", "minAltitude", "maxCloudCover", "exposureMs",
         "gain", "fovWidthDeg", "fovHeightDeg", "ntfyTopic", "ntfyServer", "saveFolder", "dewHeaterPower", "ditherEnabled",
         "ditherPixels", "ditherInterval", "autoFocusBeforeStack", "nightMode", "nightModeAuto", "nightBrightness",
         "gotoMinAltitude", "sunSafetyDeg", "recenterEnabled", "recenterToleranceArcmin", "healthAlerts", "endAction",
